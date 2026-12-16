@@ -155,13 +155,11 @@ async function processInvite() {
   const token = localStorage.getItem('pending_invite');
   if (!token) return;
   localStorage.removeItem('pending_invite');
-  const { data: inv } = await sb.from('inventory_invites').select('*').eq('token', token).maybeSingle();
-  if (!inv || inv.used || new Date(inv.expires_at) < new Date()) { alert('Invitación inválida o expirada'); return; }
-  if (inv.owner_id === state.user.id) { alert('Es tu propia invitación'); return; }
-  await sb.from('inventory_members').insert({ owner_id: inv.owner_id, member_id: state.user.id, role: inv.role });
-  await sb.from('inventory_invites').update({ used: true }).eq('token', token);
-  alert('¡Listo! Ahora compartes esta despensa.');
-  await loadData();
+  const { data, error } = await sb.rpc('accept_invite', { p_token: token });
+  if (error) { alert('No se pudo unir: ' + error.message); return; }
+  if (data === 'ok') { alert('¡Listo! Ahora compartes esta despensa.'); await loadData(); }
+  else if (data === 'own') alert('Es tu propia invitación');
+  else alert('Invitación inválida o expirada');
 }
 
 const ICONS = {
