@@ -9,56 +9,58 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#1e6b4f">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
-<!-- Librería de Supabase desde unpkg (más confiable) -->
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-:root{--bg:#eef3ef;--card:#fff;--ink:#16322a;--mute:#5d7068;--line:#d6e0da;--brand:#1e6b4f;--onbrand:#fff;--full:#2f9e5b;--mid:#d99a14;--low:#d6452f;--out:#8a958f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f1f5f2;--card:#fff;--ink:#16322a;--mute:#5d7068;--line:#dde6e0;--brand:#1e6b4f;--onbrand:#fff;--full:#2f9e5b;--mid:#c98a0c;--low:#d6452f;--out:#8a958f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b16;--card:#17261f;--ink:#e6f1eb;--mute:#93a89d;--line:#2a3d34;--brand:#5fc596;--onbrand:#0f1b16;--full:#45b872;--mid:#e5ad2e;--low:#ef6a55;--out:#7b887f}}
-:root[data-theme="dark"]{--bg:#0f1b16;--card:#17261f;--ink:#e6f1eb;--mute:#93a89d;--line:#2a3d34;--brand:#5fc596;--onbrand:#0f1b16;--full:#45b872;--mid:#e5ad2e;--low:#ef6a55;--out:#7b887f}
 html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:720px;margin:0 auto;padding:16px 16px 90px}
-h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 2px}
+.wrap{max-width:640px;margin:0 auto;padding:12px 16px calc(150px + env(safe-area-inset-bottom,0px))}
+.brand{color:var(--mute);font-size:.9rem;font-weight:600}
+h1{font-size:2.1rem;font-weight:800;letter-spacing:-.03em;margin:2px 0 2px}
 .sub{color:var(--mute);margin:0 0 14px}
-.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
-.tabs button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-weight:600;padding:10px;border-radius:10px;cursor:pointer}
-.tabs button.on{background:var(--brand);color:var(--onbrand)}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:10px 0}
-.chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;cursor:pointer}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:6px 0 12px}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;cursor:pointer;text-decoration:none;color:var(--ink);font-weight:400}
+.chip.on{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px}
 textarea{min-height:90px;resize:vertical}
 label{display:block;font-size:.85rem;color:var(--mute);margin:10px 0 4px}
-.btn{border:0;background:var(--brand);color:var(--onbrand);font-weight:600;border-radius:10px;padding:10px 14px;cursor:pointer}
+.btn{border:0;background:var(--brand);color:var(--onbrand);font-weight:600;border-radius:12px;padding:10px 16px;cursor:pointer}
 .btn:disabled{opacity:.6;cursor:default}
 .btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
 .btn.del{background:none;color:var(--low);border:1px solid var(--low)}
-.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;border-left:8px solid var(--out)}
-.item.full{border-left-color:var(--full)}.item.mid{border-left-color:var(--mid)}.item.low{border-left-color:var(--low)}
-.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.name{font-weight:800;font-size:1.15rem;background:none;border:0;padding:0;text-align:left;cursor:pointer}
-.cat{color:var(--mute);font-size:.85rem}
-.st{font-weight:600;font-size:.9rem}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.name{font-weight:800;font-size:1.1rem;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.cat{color:var(--mute);font-size:.88rem}
+.st{font-weight:600;font-size:.82rem;padding:3px 10px;border-radius:99px;white-space:nowrap;background:color-mix(in srgb,currentColor 13%,transparent)}
 .st.full{color:var(--full)}.st.mid{color:var(--mid)}.st.low{color:var(--low)}.st.out{color:var(--out)}
-.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 6px}
-.bar i{display:block;height:100%;background:var(--out)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--out);border-radius:99px}
 .bar.full i{background:var(--full)}.bar.mid i{background:var(--mid)}.bar.low i{background:var(--low)}
-.use{display:flex;gap:8px;margin-top:8px}.use input{max-width:90px}
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:8px}
-.fab .btn{box-shadow:0 4px 14px rgba(0,0,0,.25);padding:14px 18px;border-radius:99px}
+.use{display:flex;gap:8px;margin-top:10px}.use input{max-width:100px}
+.fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:5}
+.fab .btn{box-shadow:0 4px 14px rgba(0,0,0,.25);padding:13px 20px;border-radius:99px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.nav button{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--mute);font-size:.75rem;font-weight:600;padding:6px 4px;cursor:pointer;border-radius:12px}
+.nav button.on{color:var(--brand)}
+.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20}
-.sheet{background:var(--bg);width:100%;max-width:720px;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px))}
 .qr{background:#fff;padding:10px;border-radius:12px;display:inline-block}
 .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;white-space:pre-wrap}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .empty{text-align:center;color:var(--mute);padding:30px 10px}
 a{color:var(--brand);font-weight:600}
 .codein{text-align:center;font-size:1.5rem;letter-spacing:.25em;margin-bottom:10px}
+.person{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:10px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--brand);color:var(--onbrand);display:grid;place-items:center;font-weight:800;flex:none}
+.pi{flex:1;min-width:0}.pn{font-weight:600;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -67,6 +69,7 @@ a{color:var(--brand);font-weight:600}
   <div id="view"></div>
 </div>
 <div class="fab" id="fab"></div>
+<nav class="nav" id="nav"></nav>
 <div id="modal"></div>
 
 <script>
@@ -78,7 +81,6 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { flowType: 'implicit', persistSession: true, detectSessionInUrl: true }
 });
 
-// Guardado seguro del correo pendiente de verificar (en iPhone la app puede recargarse al ir a leer el correo)
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
@@ -107,15 +109,10 @@ function storeUrl(s, p) {
 
 async function boot() {
   try {
-    // 1. Quitamos la pantalla de carga y dibujamos el login de una vez
     state.loading = false;
     render();
-
-    // 2. Revisamos la URL por si viene una invitación
     const m = location.search.match(/[?&]invite=([^&]+)/);
     if (m) { localStorage.setItem('pending_invite', m[1]); history.replaceState({}, '', location.pathname); }
-
-    // 3. Revisamos si ya había una sesión iniciada
     const { data: { session } } = await sb.auth.getSession();
     if (session?.user) {
       state.user = session.user;
@@ -123,20 +120,15 @@ async function boot() {
       await onLogin();
       render();
     }
-
-    // 4. Escuchamos cambios en la sesión (login/logout)
     sb.auth.onAuthStateChange(async (_, session) => {
       const was = !!state.user;
       state.user = session?.user ?? null;
       if (state.user && !was) { state.otpEmail = ''; store.del('otp_email'); await onLogin(); render(); }
-      else if (!state.user && was) { state.products = []; state.supermarkets = []; render(); }
+      else if (!state.user && was) { state.products = []; state.supermarkets = []; state.tab = 'p'; render(); }
     });
   } catch (error) {
     console.error("Error al iniciar:", error);
-    $('view').innerHTML = `<div style="text-align:center;padding:20px;color:red;">
-      <h2>Error de conexión</h2>
-      <p>${esc(error.message)}</p>
-    </div>`;
+    $('view').innerHTML = `<div style="text-align:center;padding:20px;color:red;"><h2>Error de conexión</h2><p>${esc(error.message)}</p></div>`;
   }
 }
 
@@ -172,22 +164,31 @@ async function processInvite() {
   await loadData();
 }
 
+const ICONS = {
+  p: '<path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/>',
+  s: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/>',
+  m: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-5-5.5"/>',
+  a: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>'
+};
+const TITLES = { p: 'Productos', s: 'Mis súpers', m: 'Personas' };
+
 function render() {
-  if (state.loading) { $('header').innerHTML = ''; $('view').innerHTML = ''; $('fab').innerHTML = ''; return; }
+  if (state.loading) { $('header').innerHTML = ''; $('view').innerHTML = ''; $('fab').innerHTML = ''; $('nav').innerHTML = ''; return; }
   if (!state.user) {
-    $('header').innerHTML = '';
-    $('fab').innerHTML = '';
+    $('header').innerHTML = ''; $('fab').innerHTML = ''; $('nav').innerHTML = '';
     if (!state.otpEmail) {
-      // Paso 1: pedir el correo
       $('view').innerHTML = `<div style="max-width:400px;margin:60px auto;padding:0 8px"><h1 style="text-align:center">🥕 Mi despensa</h1><p class="sub" style="text-align:center">Entra con tu correo. Te enviamos un código para iniciar sesión.</p><input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="tucorreo@ejemplo.com" style="margin-bottom:10px"><button class="btn" id="btnsend" style="width:100%">Enviar código</button><p id="msg" class="cat" style="text-align:center;margin-top:14px"></p></div>`;
     } else {
-      // Paso 2: escribir el código recibido
       $('view').innerHTML = `<div style="max-width:400px;margin:60px auto;padding:0 8px"><h1 style="text-align:center">🥕 Mi despensa</h1><p class="sub" style="text-align:center">Te enviamos un código a <b>${esc(state.otpEmail)}</b>. Escríbelo aquí.</p><input id="code" class="codein" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Código"><button class="btn" id="btnverify" style="width:100%">Entrar</button><div class="row" style="justify-content:center;margin-top:12px"><button class="btn alt" id="btnresend">Reenviar código</button><button class="btn alt" id="btnback">Cambiar correo</button></div><p id="msg" class="cat" style="text-align:center;margin-top:14px"></p></div>`;
     }
     return;
   }
-  $('header').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h1>🥕 Mi despensa</h1><div style="display:flex;gap:6px"><button class="btn alt" id="btninvite">Invitar</button><button class="btn alt" id="btnlogout">Salir</button></div></div><p class="sub" style="font-size:.8rem">${esc(state.user.email)}</p><div class="tabs"><button class="${state.tab==='p'?'on':''}" data-tab="p">Productos</button><button class="${state.tab==='s'?'on':''}" data-tab="s">Mis súpers</button></div>`;
-  if (state.tab === 'p') renderProducts(); else renderSupermarkets();
+  const low = state.products.filter(p => ['low', 'out'].includes(stat(p).k)).length;
+  const note = state.tab === 'p' ? (low ? `${low} por reponer` : 'Todo en orden') : '';
+  $('header').innerHTML = `<div class="brand">🥕 Mi despensa</div><h1>${TITLES[state.tab]}</h1>${note ? `<p class="sub">${note}</p>` : ''}`;
+  const item = (k, label) => `<button class="${state.tab === k ? 'on' : ''}" data-tab="${k}" aria-label="${label}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg>${label}</button>`;
+  $('nav').innerHTML = item('p', 'Productos') + item('s', 'Súpers') + item('m', 'Personas') + `<button data-acct="1" aria-label="Cuenta"><svg viewBox="0 0 24 24">${ICONS.a}</svg>Cuenta</button>`;
+  if (state.tab === 'p') renderProducts(); else if (state.tab === 's') renderSupermarkets(); else renderPeople();
 }
 
 function renderProducts() {
@@ -202,8 +203,8 @@ function renderProducts() {
   list.forEach(p => {
     const s = stat(p);
     const cat = state.categories.find(c => c.id === p.category_id)?.name || '';
-    const shared = p.user_id !== state.user.id ? ' <span class="cat">· compartido</span>' : '';
-    h += `<div class="item ${s.k}"><div class="top"><button class="name" data-open="${p.id}">${esc(p.name)}</button><span class="st ${s.k}">${s.t}</span></div><div class="cat">${esc(cat)}${shared} · quedan ${fmt(p.quantity)} de ${fmt(p.capacity)} ${esc(p.unit)}</div><div class="bar ${s.k}"><i style="width:${Math.round(s.r*100)}%"></i></div><div class="use"><input type="number" inputmode="decimal" min="0" step="any" placeholder="Cantidad" id="u${p.id}"><button class="btn" data-use="${p.id}">Usé</button></div></div>`;
+    const shared = p.user_id !== state.user.id ? ' (compartido)' : '';
+    h += `<div class="item"><div class="top"><button class="name" data-open="${p.id}">${esc(p.name)}</button><span class="st ${s.k}">${s.t}</span></div><div class="cat">${esc(cat)}${shared}</div><div class="bar ${s.k}"><i style="width:${Math.round(s.r*100)}%"></i></div><div class="cat">Quedan ${fmt(p.quantity)} de ${fmt(p.capacity)} ${esc(p.unit)}</div><div class="use"><input type="number" inputmode="decimal" min="0" step="any" placeholder="Cantidad" id="u${p.id}"><button class="btn" data-use="${p.id}">Usé</button></div></div>`;
   });
   $('view').innerHTML = h;
   $('fab').innerHTML = `<button class="btn" id="addp">Añadir</button>`;
@@ -219,20 +220,44 @@ function renderSupermarkets() {
   $('fab').innerHTML = `<button class="btn" id="adds">Añadir súper</button>`;
 }
 
+async function renderPeople() {
+  $('fab').innerHTML = '';
+  $('view').innerHTML = '<div class="empty">Cargando…</div>';
+  const { data, error } = await sb.rpc('list_members');
+  if (state.tab !== 'm') return;
+  let h = `<div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="sub" style="margin:0">Quién comparte esta despensa</span><button class="btn" id="btninvite">Invitar</button></div>`;
+  let rows = data || [];
+  if (error) {
+    h += `<div class="box">No pude cargar la lista. Falta crear la función <b>list_members</b> en Supabase (SQL Editor).<br><span class="cat">${esc(error.message)}</span></div>`;
+    rows = [{ user_id: state.user.id, email: state.user.email, is_owner: true }];
+  }
+  const iAmOwner = rows.some(m => m.is_owner && m.user_id === state.user.id);
+  rows.sort((a, b) => (b.is_owner ? 1 : 0) - (a.is_owner ? 1 : 0));
+  rows.forEach(m => {
+    const rm = iAmOwner && !m.is_owner ? `<button class="btn del" data-rm="${m.user_id}">Quitar</button>` : '';
+    h += `<div class="person"><div class="av">${esc((m.email || '?')[0].toUpperCase())}</div><div class="pi"><div class="pn">${esc(m.email || '')}${m.user_id === state.user.id ? ' (tú)' : ''}</div><div class="cat">${m.is_owner ? 'Dueño' : esc(m.role || 'Miembro')}</div></div>${rm}</div>`;
+  });
+  if (rows.length === 1 && !error) h += '<div class="empty">Aún no compartes tu despensa. Toca "Invitar" para generar un enlace.</div>';
+  $('view').innerHTML = h;
+}
+
 function openModal(html) { $('modal').innerHTML = `<div class="ov" id="ov"><div class="sheet">${html}</div></div>`; }
 function closeModal() { $('modal').innerHTML = ''; }
+
+function showAccount() {
+  openModal(`<div class="top"><h2 style="margin:0">Cuenta</h2><button class="btn alt" data-close="1">Cerrar</button></div><div class="box">${esc(state.user.email)}</div><button class="btn del" id="btnlogout" style="width:100%">Salir</button>`);
+}
 
 function showDetail(id) {
   const p = state.products.find(x => x.id === id); if (!p) return;
   const s = stat(p);
   const cat = state.categories.find(c => c.id === p.category_id)?.name || '';
-  let h = `<div class="top"><h2 style="margin:0">${esc(p.name)}</h2><button class="btn alt" data-close="1">Cerrar</button></div><div class="cat">${esc(cat)}</div><div class="item ${s.k}" style="margin-top:10px"><div class="st ${s.k}">${s.t}</div><div class="bar ${s.k}"><i style="width:${Math.round(s.r*100)}%"></i></div><div>Quedan <b>${fmt(p.quantity)}</b> de ${fmt(p.capacity)} ${esc(p.unit)}</div><div class="use"><input type="number" inputmode="decimal" min="0" step="any" placeholder="Cantidad" id="dq"><button class="btn" data-duse="${p.id}">Usé</button><button class="btn alt" data-dadd="${p.id}">Repuse</button></div><div class="row" style="margin-top:8px"><button class="btn alt" data-full="${p.id}">Rellenar al máximo</button></div></div>`;
+  let h = `<div class="top"><h2 style="margin:0">${esc(p.name)}</h2><button class="btn alt" data-close="1">Cerrar</button></div><div class="cat">${esc(cat)}</div><div class="item" style="margin-top:10px"><span class="st ${s.k}">${s.t}</span><div class="bar ${s.k}"><i style="width:${Math.round(s.r*100)}%"></i></div><div>Quedan <b>${fmt(p.quantity)}</b> de ${fmt(p.capacity)} ${esc(p.unit)}</div><div class="use"><input type="number" inputmode="decimal" min="0" step="any" placeholder="Cantidad" id="dq"><button class="btn" data-duse="${p.id}">Usé</button><button class="btn alt" data-dadd="${p.id}">Repuse</button></div><div class="row" style="margin-top:8px"><button class="btn alt" data-full="${p.id}">Rellenar al máximo</button></div></div>`;
   if (p.ingredients) h += `<h3>Qué contiene</h3><div class="box">${esc(p.ingredients)}</div>`;
   if (p.allergens) h += `<h3>Alérgenos</h3><div class="box">${esc(p.allergens)}</div>`;
   h += '<h3>Buscar en mis súpers</h3><div class="row">';
-  if (!state.supermarkets.length) h += '<span class="cat">Añade súpers en la pestaña "Mis súpers".</span>';
+  if (!state.supermarkets.length) h += '<span class="cat">Añade súpers en la pestaña "Súpers".</span>';
   state.supermarkets.forEach(x => { const url = storeUrl(x, p); if (url) h += `<a class="chip" href="${esc(url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`; });
-  // CORREGIDO: antes estas líneas usaban comillas simples y los botones Editar/Eliminar no recibían el id
   h += `</div><h3>Etiqueta QR</h3><div class="qr" id="qr"></div><p class="cat">Código: <b>${esc(p.qr_token)}</b></p><div class="row"><button class="btn alt" data-edit="${p.id}">Editar</button><button class="btn del" data-del="${p.id}">Eliminar</button></div>`;
   openModal(h);
   try { new QRCode($('qr'), { text: String(p.qr_token), width: 150, height: 150 }); } catch(e) { $('qr').textContent = 'QR no disponible'; }
@@ -258,7 +283,6 @@ async function showInvite() {
   $('btncopy').onclick = () => { navigator.clipboard.writeText(url); $('btncopy').textContent = '¡Copiado!'; };
 }
 
-// Envía el código por correo. Devuelve true si salió bien.
 async function sendCode(email) {
   try {
     const { error } = await sb.auth.signInWithOtp({ email });
@@ -274,7 +298,6 @@ document.addEventListener('click', async e => {
   const t = e.target.closest('button,a'); if (!t) return;
   const d = t.dataset;
 
-  // --- Login por código ---
   if (t.id === 'btnsend') {
     const email = $('email').value.trim();
     if (!email) { $('email').focus(); return; }
@@ -299,9 +322,7 @@ document.addEventListener('click', async e => {
     if (ok) $('msg').textContent = 'Código reenviado 📬';
     return;
   }
-  if (t.id === 'btnback') {
-    state.otpEmail = ''; store.del('otp_email'); render(); return;
-  }
+  if (t.id === 'btnback') { state.otpEmail = ''; store.del('otp_email'); render(); return; }
   if (t.id === 'btnverify') {
     const token = $('code').value.replace(/\D/g, '');
     if (token.length < 6) { $('msg').textContent = 'Escribe el código completo'; return; }
@@ -309,11 +330,7 @@ document.addEventListener('click', async e => {
     $('msg').textContent = 'Verificando...';
     try {
       const { error } = await sb.auth.verifyOtp({ email: state.otpEmail, token, type: 'email' });
-      if (error) {
-        t.disabled = false;
-        $('msg').textContent = 'Código incorrecto o vencido. Pide uno nuevo.';
-      }
-      // Si va bien, onAuthStateChange inicia la sesión y dibuja la app
+      if (error) { t.disabled = false; $('msg').textContent = 'Código incorrecto o vencido. Pide uno nuevo.'; }
     } catch (err) {
       t.disabled = false;
       $('msg').textContent = 'Fallo de conexión: ' + err.message;
@@ -321,8 +338,9 @@ document.addEventListener('click', async e => {
     return;
   }
 
-  if (t.id === 'btnlogout') { await sb.auth.signOut(); return; }
+  if (t.id === 'btnlogout') { closeModal(); await sb.auth.signOut(); return; }
   if (t.id === 'btninvite') { await showInvite(); return; }
+  if (d.acct) { showAccount(); return; }
   if (d.tab) { state.tab = d.tab; render(); return; }
   if (d.cat) { state.cat = d.cat; render(); return; }
   if (t.id === 'addp') { showForm(); return; }
@@ -331,6 +349,12 @@ document.addEventListener('click', async e => {
   if (d.open) { showDetail(d.open); return; }
   if (d.edit) { showForm(d.edit); return; }
   if (d.es) { showSuperForm(d.es); return; }
+  if (d.rm) {
+    if (!confirm('¿Quitar a esta persona de tu despensa?')) return;
+    const { error } = await sb.from('inventory_members').delete().eq('owner_id', state.user.id).eq('member_id', d.rm);
+    if (error) alert(error.message);
+    render(); return;
+  }
 
   if (d.use) {
     const n = num($('u' + d.use).value); if (!n) return;
@@ -382,7 +406,6 @@ document.addEventListener('click', async e => {
   if (d.ds) { await sb.from('supermarkets').delete().eq('id', d.ds); await loadData(); render(); return; }
 });
 
-// Enter en los campos del login
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
   if (e.target.id === 'email' && $('btnsend')) $('btnsend').click();
