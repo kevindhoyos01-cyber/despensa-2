@@ -101,6 +101,16 @@ function stat(p) {
   return { k: 'low', t: 'Se va a acabar', r };
 }
 
+function expiry(p) {
+  if (!p.expiry_date) return null;
+  const days = Math.round((new Date(p.expiry_date + 'T00:00:00') - new Date(new Date().toDateString())) / 86400000);
+  const f = p.expiry_date.split('-').reverse().join('/');
+  if (days < 0) return { k: 'low', t: 'Caducado el ' + f, soon: true };
+  if (days === 0) return { k: 'low', t: 'Caduca hoy', soon: true };
+  if (days <= 7) return { k: 'mid', t: 'Caduca en ' + days + (days === 1 ? ' día' : ' días'), soon: true };
+  return { k: 'mute', t: 'Caduca el ' + f, soon: false };
+}
+
 function storeUrl(s, p) {
   const u = s.search_template || s.url_base || '';
   if (u.includes('{q}')) return u.replace('{q}', encodeURIComponent(p.name));
@@ -182,7 +192,9 @@ function render() {
     return;
   }
   const low = state.products.filter(p => ['low', 'out'].includes(stat(p).k)).length;
-  const note = state.tab === 'p' ? (low ? `${low} por reponer` : 'Todo en orden') : '';
+  const exp = state.products.filter(p => expiry(p)?.soon).length;
+  const parts = []; if (low) parts.push(`${low} por reponer`); if (exp) parts.push(`${exp} por caducar`);
+  const note = state.tab === 'p' ? (parts.join(' · ') || 'Todo en orden') : '';
   $('header').innerHTML = `<div class="brand">🥕 Mi despensa</div><h1>${TITLES[state.tab]}</h1>${note ? `<p class="sub">${note}</p>` : ''}`;
   const item = (k, label) => `<button class="${state.tab === k ? 'on' : ''}" data-tab="${k}" aria-label="${label}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg>${label}</button>`;
   $('nav').innerHTML = item('p', 'Productos') + item('s', 'Súpers') + item('m', 'Personas') + `<button data-acct="1" aria-label="Cuenta"><svg viewBox="0 0 24 24">${ICONS.a}</svg>Cuenta</button>`;
@@ -202,10 +214,15 @@ function renderProducts() {
     const s = stat(p);
     const cat = state.categories.find(c => c.id === p.category_id)?.name || '';
     const shared = p.user_id !== state.user.id ? ' (compartido)' : '';
-    h += `<div class="item"><div class="top"><button class="name" data-open="${p.id}">${esc(p.name)}</button><span class="st ${s.k}">${s.t}</span></div><div class="cat">${esc(cat)}${shared}</div><div class="bar ${s.k}"><i style="width:${Math.round(s.r*100)}%"></i></div><div class="cat">Quedan ${fmt(p.quantity)} de ${fmt(p.capacity)} ${esc(p.unit)}</div><div class="use"><input type="number" inputmode="decimal" min="0" step="any" placeholder="Cantidad" id="u${p.id}"><button class="btn" data-use="${p.id}">Usé</button></div></div>`;
+    h += `<div class="item"><div class="top"><button class="name" data-open="${p.id}">${esc(p.name)}</button><span class="st ${s.k}">${s.t}</span></div><div class="cat">${esc(cat)}${shared}</div><div class="bar ${s.k}"><i style="width:${Math.round(s.r*100)}%"></i></div><div class="cat">Quedan ${fmt(p.quantity)} de ${fmt(p.capacity)} ${esc(p.unit)}</div>${expLine(p)}<div class="use"><input type="number" inputmode="decimal" min="0" step="any" placeholder="Cantidad" id="u${p.id}"><button class="btn" data-use="${p.id}">Usé</button></div></div>`;
   });
   $('view').innerHTML = h;
   $('fab').innerHTML = `<button class="btn" id="addp">Añadir</button>`;
+}
+
+function expLine(p) {
+  const e = expiry(p);
+  return e ? `<div class="cat" style="margin-top:4px"><span class="${e.k === 'mute' ? '' : 'st ' + e.k}">${e.t}</span></div>` : '';
 }
 
 function renderSupermarkets() {
@@ -250,7 +267,7 @@ function showDetail(id) {
   const p = state.products.find(x => x.id === id); if (!p) return;
   const s = stat(p);
   const cat = state.categories.find(c => c.id === p.category_id)?.name || '';
-  let h = `<div class="top"><h2 style="margin:0">${esc(p.name)}</h2><button class="btn alt" data-close="1">Cerrar</button></div><div class="cat">${esc(cat)}</div><div class="item" style="margin-top:10px"><span class="st ${s.k}">${s.t}</span><div class="bar ${s.k}"><i style="width:${Math.round(s.r*100)}%"></i></div><div>Quedan <b>${fmt(p.quantity)}</b> de ${fmt(p.capacity)} ${esc(p.unit)}</div><div class="use"><input type="number" inputmode="decimal" min="0" step="any" placeholder="Cantidad" id="dq"><button class="btn" data-duse="${p.id}">Usé</button><button class="btn alt" data-dadd="${p.id}">Repuse</button></div><div class="row" style="margin-top:8px"><button class="btn alt" data-full="${p.id}">Rellenar al máximo</button></div></div>`;
+  let h = `<div class="top"><h2 style="margin:0">${esc(p.name)}</h2><button class="btn alt" data-close="1">Cerrar</button></div><div class="cat">${esc(cat)}</div><div class="item" style="margin-top:10px"><span class="st ${s.k}">${s.t}</span><div class="bar ${s.k}"><i style="width:${Math.round(s.r*100)}%"></i></div><div>Quedan <b>${fmt(p.quantity)}</b> de ${fmt(p.capacity)} ${esc(p.unit)}</div>${expLine(p)}<div class="use"><input type="number" inputmode="decimal" min="0" step="any" placeholder="Cantidad" id="dq"><button class="btn" data-duse="${p.id}">Usé</button><button class="btn alt" data-dadd="${p.id}">Repuse</button></div><div class="row" style="margin-top:8px"><button class="btn alt" data-full="${p.id}">Rellenar al máximo</button></div></div>`;
   if (p.ingredients) h += `<h3>Qué contiene</h3><div class="box">${esc(p.ingredients)}</div>`;
   if (p.allergens) h += `<h3>Alérgenos</h3><div class="box">${esc(p.allergens)}</div>`;
   h += '<h3>Buscar en mis súpers</h3><div class="row">';
@@ -265,7 +282,7 @@ function showForm(id) {
   const p = state.products.find(x => x.id === id) || { name: '', category_id: state.categories[0]?.id, unit: 'unidad', capacity: 1, quantity: 1, ingredients: '', allergens: '' };
   let optCat = state.categories.map(c => `<option value="${c.id}"${c.id===p.category_id?' selected':''}>${esc(c.name)}</option>`).join('');
   let optUnit = ['unidad','g','kg','ml','l'].map(u => `<option${u===p.unit?' selected':''}>${u}</option>`).join('');
-  openModal(`<h2 style="margin:0 0 6px">${id?'Editar producto':'Nuevo producto'}</h2><label>Nombre</label><input id="fn" value="${esc(p.name)}"><div class="grid2"><div><label>Categoría</label><select id="fc">${optCat}</select></div><div><label>Unidad</label><select id="fu">${optUnit}</select></div><div><label>Cantidad llena</label><input id="fcap" type="number" inputmode="decimal" step="any" value="${p.capacity}"></div><div><label>Cantidad actual</label><input id="fcur" type="number" inputmode="decimal" step="any" value="${p.quantity}"></div></div><label>Umbral "se está acabando"</label><input id="flow" type="number" inputmode="decimal" step="any" value="${p.threshold_low||0}"><label>Umbral "se va a acabar"</label><input id="fcr" type="number" inputmode="decimal" step="any" value="${p.threshold_critical||0}"><label>Ingredientes / contenido</label><textarea id="fing">${esc(p.ingredients||'')}</textarea><label>Alérgenos</label><input id="fal" value="${esc(p.allergens||'')}"><div class="row" style="margin-top:14px"><button class="btn" data-savep="${id||''}">Guardar</button><button class="btn alt" data-close="1">Cancelar</button></div>`);
+  openModal(`<h2 style="margin:0 0 6px">${id?'Editar producto':'Nuevo producto'}</h2><label>Nombre</label><input id="fn" value="${esc(p.name)}"><div class="grid2"><div><label>Categoría</label><select id="fc">${optCat}</select></div><div><label>Unidad</label><select id="fu">${optUnit}</select></div><div><label>Cantidad llena</label><input id="fcap" type="number" inputmode="decimal" step="any" value="${p.capacity}"></div><div><label>Cantidad actual</label><input id="fcur" type="number" inputmode="decimal" step="any" value="${p.quantity}"></div></div><label>Umbral "se está acabando"</label><input id="flow" type="number" inputmode="decimal" step="any" value="${p.threshold_low||0}"><label>Umbral "se va a acabar"</label><input id="fcr" type="number" inputmode="decimal" step="any" value="${p.threshold_critical||0}"><label>Fecha de caducidad (opcional)</label><input id="fexp" type="date" value="${esc(p.expiry_date||'')}"><label>Ingredientes / contenido</label><textarea id="fing">${esc(p.ingredients||'')}</textarea><label>Alérgenos</label><input id="fal" value="${esc(p.allergens||'')}"><div class="row" style="margin-top:14px"><button class="btn" data-savep="${id||''}">Guardar</button><button class="btn alt" data-close="1">Cancelar</button></div>`);
 }
 
 function showSuperForm(id) {
@@ -387,6 +404,7 @@ document.addEventListener('click', async e => {
       quantity: num($('fcur').value),
       threshold_low: num($('flow').value),
       threshold_critical: num($('fcr').value),
+      expiry_date: $('fexp').value || null,
       ingredients: $('fing').value.trim() || null,
       allergens: $('fal').value.trim() || null,
     };
